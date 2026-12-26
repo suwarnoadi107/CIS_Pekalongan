@@ -137,7 +137,7 @@ def build_fig1_architecture(out_path: Path):
     header_pill(77.0, 92.5, 21.5, "PILLAR 3: OPERATIONAL S2S")
 
     box(1.5, 57.0, 22.0, 31.5, "Observations & Reanalysis",
-        "- BMKG AWS & Mercy Corps PWS\n  (Krapyak, Jeruksari, Jolotigo, Simego)\n- Satellites: CHIRPS v3.0 (5.5 km),\n  MSWEP v2.80 & MSWX v1.00 (10 km)\n- ERA5 Reanalysis (31 km)\n- SRTM DEM 30m (Orography)",
+        "- BMKG AWS & Prosper Global Indonesia PWS\n  (Krapyak, Jeruksari, Jolotigo, Simego)\n- Satellites: CHIRPS v3.0 (5.5 km),\n  MSWEP v2.80 & MSWX v1.00 (10 km)\n- ERA5 Reanalysis (31 km)\n- SRTM DEM 30m (Orography)",
         "#F4F7FA", BLUE)
     box(1.5, 24.0, 22.0, 29.0, "Global S2S GCM Ensembles",
         "Automated daily CDS API pull:\n- ECMWF CY48R1 (51 members,\n  0.25/0.5 deg, lead 1-46 d)\n- JMA S2S (33 members, 0.5 deg)\n- KMA S2S (24-30 members, 0.5 deg)\nDomain: 109.41-109.90 E,\n7.27-6.78 S (50x50 grid)",
@@ -370,7 +370,7 @@ def main():
     p("> **Domain & Resolusi Spasial**: $109,41^\\circ\\text{BT}$–$109,90^\\circ\\text{BT}$, $7,27^\\circ\\text{LS}$–$6,78^\\circ\\text{LS}$ ($50 \\times 50$ grid = 2.500 titik; resolusi $0,01^\\circ \\approx 1\\text{ km} \\times 1\\text{ km}$)")
     p("> **Cakupan Model Produksi**: **816 Model Deep Learning SRDRN Aktif** (8 Variabel × 3 GCM [ECMWF, JMA, KMA] × 34 *Lead Steps*; Baseline Aktif: `CYCLE-202601-TO-202608`)")
     p(f"> **Direktori Output Produksi Terpusat**: `CIS_Pekalongan/Output/Weather_S2S/` (Dual Master Zarr: latest + compiled multi-hari & CSV stasiun) | **Tanggal Pembaruan**: {datetime.now().strftime('%d %B %Y')}")
-    p("> **Penyusun**: Tim Riset Pemodelan Iklim CIS Pekalongan (IPB University & Mercy Corps Indonesia)")
+    p("> **Penyusun**: Tim Riset Pemodelan Iklim CIS Pekalongan (IPB University & Prosper Global Indonesia)")
     p("")
     p("---")
     p("")
@@ -387,7 +387,7 @@ def main():
     p("## 2. Arsitektur Tiga Pilar End-to-End")
     p("")
     p("Arsitektur `S2S_System` dibangun secara modular dalam tiga pilar utama yang saling terhubung (Gambar 1):")
-    p("1. **Pilar 1 — `Met_ML_Training` (Pembentukan Ground Truth HRES 1 km)**: Menjalankan 6-Lapisan *Quality Control* (WMO-No. 488) pada data observasi AWS BMKG dan PWS Mercy Corps, mengekstrak kovariat topografi dan dinamika surya (SRTM DEM 30 m, kekasaran relief radius 10 km, jarak garis pantai, serta *solar hillshade* pukul 13:00 WIB), melatih koreksi bias *Stacking Ensemble ML* terhadap produk satelit/reanalisis (CHIRPS v3.0, MSWEP v2.80, MSWX v1.00, ERA5), lalu melakukan interpolasi residual spasial IDW dan *blending* menuju kisi 1 km (`pekalongan_climate_1km.nc`).")
+    p("1. **Pilar 1 — `Met_ML_Training` (Pembentukan Ground Truth HRES 1 km)**: Menjalankan 6-Lapisan *Quality Control* (WMO-No. 488) pada data observasi AWS BMKG dan PWS Prosper Global Indonesia, mengekstrak kovariat topografi dan dinamika surya (SRTM DEM 30 m, kekasaran relief radius 10 km, jarak garis pantai, serta *solar hillshade* pukul 13:00 WIB), melatih koreksi bias *Stacking Ensemble ML* terhadap produk satelit/reanalisis (CHIRPS v3.0, MSWEP v2.80, MSWX v1.00, ERA5), lalu melakukan interpolasi residual spasial IDW dan *blending* menuju kisi 1 km (`pekalongan_climate_1km.nc`).")
     p("2. **Pilar 2 — `S2S_DL_Training` (Super-Resolution Downscaling SRDRN)**: Melatih jaringan saraf *Super-Resolution Deep Residual Network* (8–16 blok residual berakselerasi GPU CUDA) untuk memetakan medan kasar 3 GCM (**ECMWF CY48R1** 51 anggota, **JMA** 33 anggota, **KMA** 24–30 anggota) yang di-*upscale* secara bikubik dan difusikan dengan kanal elevasi DEM 30 m menuju medan resolusi 1 km. Pelatihan menerapkan skema *Zero-Leakage GroupShuffleSplit* (berdasarkan tanggal inisialisasi) dan fungsi rugi multi-objektif (**Multi-Quantile + MAE + SSIM + Pearson CC**), dilanjutkan seleksi otomatis *Champion-Challenger*.")
     p("3. **Pilar 3 — `S2S_Operational` & `Atmospheric Physical Governor`**: Menarik prakiraan GCM terkini melalui ECMWF CDS API secara otomatis, menjalankan inferensi multi-GCM 34 hari, menegakkan konsistensi termodinamika lintas 8 variabel pada setiap titik grid 1 km, serta mengekspor Dual *Master Zarr* (`<var>_operational.zarr` + `<var>_master_compiled.zarr`) dan CSV 4 stasiun ke **`CIS_Pekalongan/Output/Weather_S2S/`**.")
     p("")
@@ -399,7 +399,7 @@ def main():
     p("### 3.1 Sumber Data dan Protokol 6-Lapisan Quality Control (WMO-No. 488)")
     p("| Sumber Data | Parameter | Resolusi Asli | Peran dalam Sistem |")
     p("| :--- | :--- | :---: | :--- |")
-    p("| **AWS BMKG & PWS Mercy Corps** | Hujan, Suhu, RH, Angin, Radiasi, Titik Embun | Titik Stasiun (5–60 mnt) | Observasi lapangan baku & kalibrasi lokal |")
+    p("| **AWS BMKG & PWS Prosper Global Indonesia** | Hujan, Suhu, RH, Angin, Radiasi, Titik Embun | Titik Stasiun (5–60 mnt) | Observasi lapangan baku & kalibrasi lokal |")
     p("| **CHIRPS v3.0 & MSWEP v2.80** | Presipitasi Harian | 0,05° (5,5 km) & 0,10° (10 km) | Basis latar spasial presipitasi |")
     p("| **MSWX v1.00 & ERA5** | Tavg, Tmin, Tmax, RH, D2M, SSRD, Wind 10m | 0,10° (10 km) & 0,25° (31 km) | Basis latar mikroklimat & reanalisis global |")
     p("| **SRTM DEM 30m** | Elevasi, Relief 10 km, Hillshade, Jarak Pantai | 1 Arc-Second (~30 m) | Kovariat orografi statis & fusi kanal SRDRN |")

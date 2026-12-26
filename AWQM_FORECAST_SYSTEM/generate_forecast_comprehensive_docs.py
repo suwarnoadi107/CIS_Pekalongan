@@ -499,7 +499,7 @@ def main():
     p(f"> **Versi Model Aktif**: `{ver_tag}` (Diterapkan: `{deploy_time}` WIB) | **Artefak Terlatih**: {total_base_pkls} *Base Ensemble Models* + {total_corr_pkls} *Bias Correction Models*")
     p(f"> **Cakupan Evaluasi Empiris**: {n_pairs_all} Pasangan Stasiun-Variabel × 10 *Lead Days* = {n_horizons} Horizon | Rerata Reduksi MAE Efektif: **+{mean_imp_active:.2f}%** (27 variabel aktif; +{mean_imp_all:.2f}% seluruh 28 variabel)")
     p(f"> **Direktori Output Produksi Terpusat**: `CIS_Pekalongan/Output/WaterQuality_Forecast/` | **Tanggal Pembaruan**: {datetime.now().strftime('%d %B %Y')}")
-    p("> **Penyusun**: Tim Riset CIS Pekalongan (IPB University & Mercy Corps Indonesia)")
+    p("> **Penyusun**: Tim Riset CIS Pekalongan (IPB University & Prosper Global Indonesia)")
     p("")
     p("---")
     p("")

@@ -360,7 +360,7 @@ def main():
     p(f"> **Pembaruan Pelatihan & Backtest**: `{updated_at}` WIB | **Artefak Aktif**: 28 Model Respon Kuantil (`.joblib`), 32 Kalibrator S2S-ke-AWS, & 3 Model Harmonik Pasut Astronomis")
     p(f"> **Ringkasan Evaluasi Retrospektif**: {n_pos_w}/{n_total} Skill Mingguan > 0 | {n_pos_d}/{n_total} Skill Dasarian > 0 | {n_pos_bss}/{n_total} BSS > 0 | Rerata Kalibrasi P10–P90: **{mean_cov:.1f}%**")
     p(f"> **Direktori Output Produksi Terpusat**: `CIS_Pekalongan/Output/WaterQuality_S2S/` | **Tanggal Pembaruan**: {datetime.now().strftime('%d %B %Y')}")
-    p("> **Penyusun**: Tim Riset CIS Pekalongan (IPB University & Mercy Corps Indonesia)")
+    p("> **Penyusun**: Tim Riset CIS Pekalongan (IPB University & Prosper Global Indonesia)")
     p("")
     p("---")
     p("")

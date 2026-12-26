@@ -263,5 +263,5 @@ Dokumentasi komprehensif arsitektur 7-tahap, validasi empiris CMEMS vs observasi
 * **[DOKUMENTASI_KOMPREHENSIF_AWQM_FORECAST_SYSTEM.pdf](DOKUMENTASI_KOMPREHENSIF_AWQM_FORECAST_SYSTEM.pdf)** — Laporan Dokumentasi Komprehensif Format PDF (`.pdf`) siap cetak & distribusi.
 
 ---
-*Dikembangkan oleh Tim Riset AWQM Pekalongan (Kolaborasi IPB University & Mercy Corps Indonesia).*
+*Dikembangkan oleh Tim Riset AWQM Pekalongan (Kolaborasi IPB University & Prosper Global Indonesia).*
 

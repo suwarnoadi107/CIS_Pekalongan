@@ -258,4 +258,4 @@ Untuk rincian metodologi ilmiah, protokol 6-Stage QC, 3 Pilar *Hourly Nowcasting
 * **[DOKUMENTASI_KOMPREHENSIF_AWQM_NOWCAST_SYSTEM.pdf](DOKUMENTASI_KOMPREHENSIF_AWQM_NOWCAST_SYSTEM.pdf)** — Laporan Dokumentasi Komprehensif Format PDF (`.pdf`) siap cetak & distribusi.
 
 ---
-*Dikembangkan oleh Tim Riset AWQM Pekalongan (Kolaborasi IPB University & Mercy Corps Indonesia).*
+*Dikembangkan oleh Tim Riset AWQM Pekalongan (Kolaborasi IPB University & Prosper Global Indonesia).*

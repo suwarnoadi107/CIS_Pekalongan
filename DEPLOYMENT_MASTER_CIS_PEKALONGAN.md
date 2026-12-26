@@ -13,7 +13,7 @@
 | **Versi Dokumen** | `v2.2` (Final – Standar Operasional Produksi Terpusat, Teraudit & Bebas Hardcoded Secrets) |
 | **Tanggal Efektif** | 05 Desember 2026 |
 | **Status Dokumen** | Aktif & Berlaku untuk Deployment Produksi (*Production-Ready*) |
-| **Institusi Pengembang** | Tim Riset CIS Pekalongan (Konsorsium IPB University & Mercy Corps Indonesia) |
+| **Institusi Pengembang** | Tim Riset CIS Pekalongan (Konsorsium IPB University & Prosper Global Indonesia) |
 | **Cakupan Sistem** | 7 Subsistem Terintegrasi (`OBS_REALTIME`, `forecast_wundermap`, `AWQM_SYSTEM`, `AWQM_FORECAST_SYSTEM`, `S2S-PKLG`, `harga_pangan`, `AWQM_S2S_SYSTEM`) |
 | **Target Lingkungan** | HPC Cluster / Server Linux Produksi (CPU Multi-Core + Opsional GPU NVIDIA CUDA & Slurm) |
 | **Environment Standar** | 1 Conda Environment Terpadu: `climate_pekal` (Python 3.11, NumPy 2.x, scikit-learn 1.6.1, xarray ≥ 2025 + Zarr ≥ 3.0 dgn `zarr_format=2`) |

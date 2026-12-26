@@ -534,7 +534,7 @@ def markdown_to_docx(md_text: str, output_docx: Path, doc_title: str = "CIS Peka
         'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
         'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
         f'<dc:title>{_xml_escape(doc_title)}</dc:title>'
-        '<dc:creator>Tim Riset CIS Pekalongan (IPB University &amp; Mercy Corps Indonesia)</dc:creator>'
+        '<dc:creator>Tim Riset CIS Pekalongan (IPB University &amp; Prosper Global Indonesia)</dc:creator>'
         f'<dcterms:created xsi:type="dcterms:W3CDTF">{now_iso}</dcterms:created>'
         f'<dcterms:modified xsi:type="dcterms:W3CDTF">{now_iso}</dcterms:modified>'
         '</cp:coreProperties>'
