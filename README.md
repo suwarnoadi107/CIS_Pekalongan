@@ -1,6 +1,8 @@
 # CIS_Pekalongan — Climate & Water Quality Information System
 
-Ekosistem operasional terpadu untuk pemantauan cuaca, prediksi kualitas air (*Nowcast 24 Jam*, *Forecast 10 Hari*, dan *Outlook S2S 1–34 Hari*), *downscaling* iklim spasial 1 km × 1 km, indeks iklim global (*ENSO* & *MJO*), harga pangan pasar, serta sistem peringatan dini (*Early Warning System* / EWS) multi-sektor di **Kawasan Pesisir, Muara, Pertambakan, Pertanian, dan DAS Pekalongan, Jawa Tengah**.
+[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646793.svg)](https://doi.org/10.5281/zenodo.25646793)
+
+Ekosistem operasional terpadu untuk pemantauan cuaca, prediksi kualitas air (*Nowcast 24 Jam*, *Forecast 10 Hari*, dan *Outlook S2S 1–34 Hari*), *downscaling* iklim spasial 1 km × 1 km, indeks iklim global (*ENSO* & *MJO*), harga pangan pasar, serta sistem peringatan dini (*Early Warning System* / EWS) multi-sektor di **Kawasan Pesisir, Muara, Pertambakan, Pertanian, dan DAS Pekalongan, Jawa Tengah** *(kolaborasi IPB University & Prosper Global Indonesia)*.
 
 > **Status Repositori GitHub:** Versi ini adalah repositori **source code, konfigurasi, & dokumentasi** yang telah diaudit bebas dari kredensial/rahasia (`.env` dikecualikan) dan memisahkan **dataset besar serta bobot model terlatih (~150+ GB)** ke penyimpanan eksternal.
 
@@ -26,7 +28,7 @@ Ekosistem operasional terpadu untuk pemantauan cuaca, prediksi kualitas air (*No
 
 ### Langkah 1 — Clone Repositori
 ```bash
-git clone <URL_REPO_GITHUB_ANDA> CIS_Pekalongan
+git clone https://github.com/suwarnoadi107/CIS_Pekalongan.git
 cd CIS_Pekalongan
 ```
 
@@ -57,18 +59,33 @@ bash scripts/setup_env.sh
 Kemudian isi kredensial aktif pada `.env` (ZCRA, Copernicus Marine, ECMWF CDS, DestinE EarthDataHub, Weather Underground, serta `ARTIFACT_REMOTE`) dan buat `~/.cdsapirc` dengan izin `chmod 600`. Detail lengkap tersedia di [**SECURITY.md**](SECURITY.md).
 
 ### Langkah 4 — Unduh Dataset & Bobot Model Eksternal
-Karena dataset pelatihan dan bobot model berukuran sangat besar (~150+ GB total, melebihi batas GitHub), artefak biner disimpan di penyimpanan eksternal (Google Drive / S3 / MinIO / NAS / Hugging Face) dan disinkronkan menggunakan `rclone`:
+Karena dataset pelatihan dan bobot model berukuran besar (~150+ GB termasuk cache sementara, melebihi batas Git), artefak biner didistribusikan secara terpisah:
 
-```bash
-# Tarik bobot model operasional (Tier 1, ~3-5 GB) + perbaikan symlink otomatis
-bash scripts/sync_artifacts.sh pull --tier operational
+- **Tier 1 — Bobot Model Operasional (~3–4 GB, untuk inferensi harian):** via GitHub Releases (`v1.0-models`) atau `rclone`:
+  ```bash
+  # Opsi A: Unduh dari GitHub Releases (jika sudah dipublikasikan)
+  gh release download v1.0-models -D /tmp/cis_models
+  for f in /tmp/cis_models/*.tar.gz; do tar -xzf "$f" -C .; done
+  rm -rf /tmp/cis_models
 
-# (Opsional) Untuk node retraining 6-bulanan, tarik juga dataset pelatihan (Tier 2)
-bash scripts/sync_artifacts.sh pull --tier full
+  # Opsi B: Sinkronisasi via rclone (Google Drive / S3 / NAS)
+  bash scripts/sync_artifacts.sh pull --tier operational
+  ```
 
-# Verifikasi kelengkapan artefak lokal
-python3 scripts/check_artifacts.py --tier operational
-```
+- **Tier 2 — Dataset Pelatihan / Retraining (6,9 GB, Zenodo DOI [`10.5281/zenodo.25646793`](https://doi.org/10.5281/zenodo.25646793)):**
+  ```bash
+  pip install zenodo-get
+  zenodo_get 10.5281/zenodo.25646793 -o /tmp/cis_tier2
+  (cd /tmp/cis_tier2 && sha256sum -c SHA256SUMS.txt)
+  for f in /tmp/cis_tier2/*.tar.gz; do tar -xzf "$f" -C .; done
+  rm -rf /tmp/cis_tier2
+  ```
+
+- **Perbaiki symlink relatif & verifikasi kelengkapan lokal:**
+  ```bash
+  bash fix_symlinks_p2.sh
+  python3 scripts/check_artifacts.py --tier operational   # atau --tier full
+  ```
 
 Baca panduan lengkap arsitektur penyimpanan eksternal di [**DATA_AND_MODELS.md**](DATA_AND_MODELS.md) dan daftar lengkap artefak di [**artifacts_manifest.json**](artifacts_manifest.json).
 

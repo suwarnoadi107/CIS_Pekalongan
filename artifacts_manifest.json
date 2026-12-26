@@ -1,7 +1,13 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "CIS_Pekalongan",
-  "description": "Manifest dataset besar dan bobot model terlatih yang dikecualikan dari GitHub dan dikelola via penyimpanan eksternal (rclone/S3/GDrive/HuggingFace/HPC RAID).",
+  "repository": "https://github.com/suwarnoadi107/CIS_Pekalongan",
+  "external_sources": {
+    "tier1_github_releases": "https://github.com/suwarnoadi107/CIS_Pekalongan/releases",
+    "tier2_zenodo_doi": "10.5281/zenodo.25646793",
+    "tier2_zenodo_url": "https://doi.org/10.5281/zenodo.25646793"
+  },
+  "description": "Manifest dataset besar dan bobot model terlatih yang dikecualikan dari GitHub dan dikelola via penyimpanan eksternal (GitHub Releases, Zenodo, rclone/S3/GDrive).",
   "tiers": {
     "operational": "Wajib untuk inferensi harian produksi (Nowcast 24h, Forecast 10d, S2S 1-34d, AWQM-S2S).",
     "training": "Diperlukan hanya saat menjalankan retraining berkala (6-bulanan).",

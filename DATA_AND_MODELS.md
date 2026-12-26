@@ -58,18 +58,46 @@ Artefak berikut bersifat **sementara / dapat dibangkitkan ulang secara otomatis*
 
 ---
 
-## 2. Rekomendasi Penyimpanan Eksternal
+## 2. Repositori Penyimpanan Eksternal Resmi
 
-Pilih salah satu backend penyimpanan eksternal berikut sesuai infrastruktur tim:
+### A. Dataset Pelatihan Tier 2 — Zenodo (DOI Permanen)
+[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646793.svg)](https://doi.org/10.5281/zenodo.25646793)
 
-1. **Google Drive / Shared Drive Institusi via `rclone`** *(direkomendasikan — paling kompatibel dengan alur kerja eksisting)*
-   - Cocok untuk penyimpanan 10–50 GB (Tier 1 + Tier 2), mendukung *resumable chunked transfer* dan filter `.rcloneignore`.
-2. **Object Storage (S3 / MinIO / GCS / Cloudflare R2)** via `rclone` atau `aws s3 sync`
-   - Paling ideal untuk server HPC produksi karena throughput tinggi dan mudah diotomatisasi dengan IAM key terpisah.
-3. **Hugging Face Hub (Datasets / Models Repository — Private atau Public)**
-   - Sangat cocok untuk mempublikasikan bobot model terlatih (`.pkl`, `.joblib`, `.pth`) dan dataset bersih secara terversi (*versioned*) secara gratis hingga puluhan GB.
-4. **NFS / NAS / RAID Server HPC Internal**
-   - Untuk deployment langsung pada klaster HPC yang sama, cukup lakukan `rsync` antar-direktori atau mount direktori data secara read-only.
+- **DOI:** [`10.5281/zenodo.25646793`](https://doi.org/10.5281/zenodo.25646793)
+- **Total Ukuran Arsip:** **6,9 GB** (4 berkas `.tar.gz` + `SHA256SUMS.txt`):
+  1. `tier2_s2s_topography_and_ground_truth.tar.gz` (505 MB) — SRTM DEM 30m, Garis Pantai 50K, `pekalongan_climate_1km.nc`, `blend.parquet`
+  2. `tier2_s2s_obs_reanalysis_v0.tar.gz` (1,5 GB) — Observasi AWS, Reanalysis (ERA5, MSWX, CHIRPS, MSWEP), & `Dataset_V0`
+  3. `tier2_s2s_gcm_historical.tar.gz` (5,0 GB) — Arsip historis GCM S2S (ECMWF, JMA, KMA)
+  4. `tier2_awqm_clean_datasets.tar.gz` (1,9 MB) — Dataset bersih hasil QC untuk AWQM Nowcast & Forecast 10-Hari
+  5. `SHA256SUMS.txt` — Checksum verifikasi integritas seluruh arsip
+
+**Cara mengunduh & mengekstrak Tier 2 dari Zenodo:**
+```bash
+pip install zenodo-get
+zenodo_get 10.5281/zenodo.25646793 -o /tmp/cis_tier2
+
+# Verifikasi checksum SHA-256
+(cd /tmp/cis_tier2 && sha256sum -c SHA256SUMS.txt)
+
+# Ekstrak langsung di root repositori CIS_Pekalongan
+for f in /tmp/cis_tier2/*.tar.gz; do tar -xzf "$f" -C .; done
+rm -rf /tmp/cis_tier2
+
+# Perbaiki symlink & cek kelengkapan
+bash fix_symlinks_p2.sh
+python3 scripts/check_artifacts.py --tier full
+```
+
+### B. Bobot Model Operasional Tier 1 — GitHub Releases / `rclone`
+- **GitHub Releases (`https://github.com/suwarnoadi107/CIS_Pekalongan/releases`):**
+  ```bash
+  gh release download v1.0-models -D /tmp/cis_models
+  for f in /tmp/cis_models/*.tar.gz; do tar -xzf "$f" -C .; done
+  rm -rf /tmp/cis_models
+  bash fix_symlinks_p2.sh
+  python3 scripts/check_artifacts.py --tier operational
+  ```
+- **Alternatif Storage Internal (`rclone` / Google Drive / S3 / MinIO / HPC RAID):** gunakan skrip `scripts/sync_artifacts.sh` di bawah ini.
 
 ---
 
@@ -88,7 +116,7 @@ Pilih salah satu backend penyimpanan eksternal berikut sesuai infrastruktur tim:
 ### B. Mengunduh Artefak Setelah `git clone` di Server Baru / HPC
 ```bash
 # 1. Clone repo ringan dari GitHub
-git clone <URL_REPO_GITHUB_ANDA> CIS_Pekalongan
+git clone https://github.com/suwarnoadi107/CIS_Pekalongan.git
 cd CIS_Pekalongan
 
 # 2. Siapkan .env & isi ARTIFACT_REMOTE + kredensial API
