@@ -1,0 +1,41 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Logs
+*.log
+pipeline.log
+cron_training.log
+data_qc.log
+retrieval.log
+
+# Generated ML Models & Evaluation Outputs
+NOWCAST_MODEL*/
+_3_MODEL_TRAIN/NOWCAST_MODEL*/
+*.pkl
+*.png
+
+# Data Retrieval & Quality Control Generated Datasets
+_0_DATA_RETRIEVAL/DATASET_*[0-9]*
+!_0_DATA_RETRIEVAL/DATASET_V0
+_1_DATA_QC/ARCHIVE/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

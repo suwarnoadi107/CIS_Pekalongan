@@ -1,0 +1,200 @@
+# ==============================================================================
+# CIS_PEKALONGAN — MASTER .GITIGNORE (GITHUB-READY)
+# Melindungi kredensial/rahasia serta mencegah dataset & model raksasa (>100 MB)
+# ikut ter-commit ke repositori GitHub.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Kredensial, API Keys & Variabel Lingkungan (JANGAN PERNAH DI-COMMIT!)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.cdsapirc
+!.cdsapirc.example
+.ecmwfapirc
+.netrc
+.copernicusmarine/
+.copernicusmarine-credentials
+credentials.json
+service_account*.json
+*secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+rclone.conf
+
+# ------------------------------------------------------------------------------
+# 2. Virtual Environments, Python Caches & IDE/OS Artifacts
+# ------------------------------------------------------------------------------
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.venv_linux/
+.venv*/
+venv/
+env/
+ENV/
+nowcast_py/
+s2sclimpklgdev/
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.$*.bkp
+*.bkp
+*.bak
+*.bak_*
+wget-log
+
+# ------------------------------------------------------------------------------
+# 3. Log, Cache Runtime & Lock Files
+# ------------------------------------------------------------------------------
+*.log
+logs/*
+**/logs/*
+!logs/.gitkeep
+!**/logs/.gitkeep
+.cache/
+**/.cache/
+catboost_info/
+**/catboost_info/
+*.tmp
+*.temp
+tmp/
+temp/
+scratch/
+training_cycle_lock.json
+error_page.html
+
+# ------------------------------------------------------------------------------
+# 4. Output Operasional Harian & Paket Evaluasi (Runtime Generated)
+# ------------------------------------------------------------------------------
+Output/*
+!Output/.gitkeep
+!Output/*/
+Output/*/*
+!Output/*/.gitkeep
+Output_/
+1210utput/
+DRIVE_UPLOAD_EVALUASI/
+_archive/
+**/_archive/
+S2S-PKLG/S2S_System/S2S_Operational/Output/*
+!S2S-PKLG/S2S_System/S2S_Operational/Output/.gitkeep
+!S2S-PKLG/S2S_System/S2S_Operational/Output/*/
+S2S-PKLG/S2S_System/S2S_Operational/Output/*/*
+!S2S-PKLG/S2S_System/S2S_Operational/Output/*/.gitkeep
+S2S-PKLG/S2S_System/S2S_Operational/Predict/*/VIZ/
+
+# ------------------------------------------------------------------------------
+# 5. Dataset Besar & Bobot Model ML/Deep Learning (Kelola via External Storage)
+#    Lihat: DATA_AND_MODELS.md & scripts/sync_artifacts.sh
+# ------------------------------------------------------------------------------
+# Bobot model terlatih & tensor DataLoader (~132+ GB)
+*.pth
+*.pt
+*.pkl
+*.joblib
+*.onnx
+**/DataLoader/
+**/MODEL/Model/*
+!**/MODEL/Model/.gitkeep
+**/MODEL/MeanStd/
+**/MODEL/Last_Version/
+**/MODEL/Model_Baseline_V1/
+**/MODEL/Visualization/
+**/S2S_DL_Training/Visualization/
+**/GCM_S2S_Downscale/Model/*
+!**/GCM_S2S_Downscale/Model/.gitkeep
+**/NOWCAST_MODEL/*
+!**/NOWCAST_MODEL/.gitkeep
+**/NOWCAST_MODEL_*/
+**/FORECAST_MODEL/*
+!**/FORECAST_MODEL/.gitkeep
+**/FORECAST_MODEL_*/
+**/CORRECTION_MODEL/*
+!**/CORRECTION_MODEL/.gitkeep
+**/CORRECTION_MODEL_v*/
+**/CORRECTION_MODEL_ARCHIVE/
+**/MODEL_CORRECTION/
+**/MODEL_CORRECTION_ERROR_APPROACH/
+**/OUTPUT_FIRST_MODEL/
+**/best_model_*/
+AWQM_S2S_SYSTEM/models/response_models/*
+!AWQM_S2S_SYSTEM/models/response_models/.gitkeep
+
+# Format data iklim, geospasial, & tabular besar
+*.nc
+*.nc4
+*.grib
+*.grib2
+*.h5
+*.hdf
+*.hdf5
+*.tif
+*.tiff
+*.shp
+*.dbf
+*.shx
+*.prj
+*.qpj
+*.cpg
+*.zarr/
+*.parquet
+!S2S-PKLG/S2S_System/S2S_Operational/Predict/Shared/Dataset/_DATA_TOPO.parquet
+*.feather
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Direktori data mentah & arsip pelatihan
+S2S-PKLG/AWQ/
+S2S-PKLG/S2S_System/S2S_DataTraining/Dataset_V0/
+S2S-PKLG/S2S_System/S2S_DataTraining/GCM_S2S/RAW/*
+!S2S-PKLG/S2S_System/S2S_DataTraining/GCM_S2S/RAW/.gitkeep
+S2S-PKLG/S2S_System/S2S_DataTraining/GCM_S2S/PROCESSED/*
+!S2S-PKLG/S2S_System/S2S_DataTraining/GCM_S2S/PROCESSED/.gitkeep
+S2S-PKLG/S2S_System/S2S_DataTraining/Ground_Truth/*
+!S2S-PKLG/S2S_System/S2S_DataTraining/Ground_Truth/.gitkeep
+S2S-PKLG/S2S_System/S2S_DataTraining/Observations/AWS/*
+!S2S-PKLG/S2S_System/S2S_DataTraining/Observations/AWS/.gitkeep
+S2S-PKLG/S2S_System/S2S_DataTraining/Reanalysis/*/*
+!S2S-PKLG/S2S_System/S2S_DataTraining/Reanalysis/*/.gitkeep
+S2S-PKLG/S2S_System/S2S_Operational/Pulling/RAW/*
+!S2S-PKLG/S2S_System/S2S_Operational/Pulling/RAW/.gitkeep
+S2S-PKLG/S2S_System/S2S_Operational/Pulling/PROCESSED/*
+!S2S-PKLG/S2S_System/S2S_Operational/Pulling/PROCESSED/.gitkeep
+**/Met_ML_Training/_DATASET_NEW/
+**/Met_ML_Training/_DATASET_V0/
+**/_0_DATA_RETRIEVAL/DATASET_20*/
+**/_0_DATA_RETRIEVAL/DATASET_V0/
+**/_0_DATA_RETRIEVAL/HOURLY_ARCHIVE/
+**/_1_DATA_QC/DATASET/
+**/_1_DATA_QC/CLEAN_DATASET/
+**/_1_DATA_QC/ARCHIVE/
+obs_raw_1/
+obs_raw_2/
+obs_raw_3/
+**/obs_raw_1/
+**/obs_raw_2/
+**/obs_raw_3/

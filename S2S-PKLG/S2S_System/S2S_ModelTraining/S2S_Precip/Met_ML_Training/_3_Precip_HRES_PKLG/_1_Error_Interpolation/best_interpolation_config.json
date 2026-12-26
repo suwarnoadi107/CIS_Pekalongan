@@ -1,0 +1,12 @@
+{
+  "active_production_method": "IDW Orde 1",
+  "active_power": 1.0,
+  "benchmark_top_method": "IDW Orde 1",
+  "benchmark_top_rmse_mm": 18.791,
+  "benchmark_top_mae_mm": 6.4732,
+  "benchmark_idw3_rmse_mm": 19.538,
+  "best_method": "IDW Orde 1",
+  "evaluation_strategy": "LOOCV_Daily_Elevation_Detrended",
+  "note": "Operasional presipitasi menggunakan metode interpolasi terbaik hasil seleksi benchmark (IDW Orde 1, RMSE 18.791 mm vs IDW Orde 3 19.538 mm).",
+  "benchmark_date": "2026-09-09 19:54:58"
+}

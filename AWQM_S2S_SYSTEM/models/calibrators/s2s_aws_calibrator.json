@@ -1,0 +1,286 @@
+{
+  "Krapyak_Precip": {
+    "mode": "precip_scale",
+    "obs_mean": 5.3025462962962955,
+    "sim_mean": 7.187165890210784,
+    "scale_factor": 0.737779867237875,
+    "clip_lo": 0.0,
+    "clip_hi": 400.0
+  },
+  "Krapyak_Tavg": {
+    "mode": "affine",
+    "obs_mean": 27.97316075562169,
+    "sim_mean": 26.25935676470588,
+    "shift": 1.7138039909158103,
+    "gain": 2.0,
+    "clip_lo": 10.0,
+    "clip_hi": 45.0
+  },
+  "Krapyak_Tmin": {
+    "mode": "affine",
+    "obs_mean": 24.767529761904765,
+    "sim_mean": 22.517971122549014,
+    "shift": 2.249558639355751,
+    "gain": 2.0,
+    "clip_lo": 8.0,
+    "clip_hi": 40.0
+  },
+  "Krapyak_Tmax": {
+    "mode": "affine",
+    "obs_mean": 31.907407407407405,
+    "sim_mean": 32.6256044754902,
+    "shift": -0.7181970680827945,
+    "gain": 2.0,
+    "clip_lo": 15.0,
+    "clip_hi": 48.0
+  },
+  "Krapyak_D2M": {
+    "mode": "affine",
+    "obs_mean": 24.859609237213405,
+    "sim_mean": 22.358732107843135,
+    "shift": 2.50087712937027,
+    "gain": 2.0,
+    "clip_lo": 5.0,
+    "clip_hi": 35.0
+  },
+  "Krapyak_RH": {
+    "mode": "affine",
+    "obs_mean": 83.90912836199294,
+    "sim_mean": 79.15737904411765,
+    "shift": 4.751749317875294,
+    "gain": 2.0,
+    "clip_lo": 20.0,
+    "clip_hi": 100.0
+  },
+  "Krapyak_SSRD": {
+    "mode": "affine",
+    "obs_mean": 10.055117703703704,
+    "sim_mean": 18.701437472470587,
+    "shift": -8.0,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 35.0
+  },
+  "Krapyak_Wind": {
+    "mode": "affine",
+    "obs_mean": 0.1746870177469136,
+    "sim_mean": 0.2422387175490196,
+    "shift": -0.06755169980210601,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 25.0
+  },
+  "Jeruksari_Precip": {
+    "mode": "precip_scale",
+    "obs_mean": 4.452546296296297,
+    "sim_mean": 7.528123620686274,
+    "scale_factor": 0.5914549920595481,
+    "clip_lo": 0.0,
+    "clip_hi": 400.0
+  },
+  "Jeruksari_Tavg": {
+    "mode": "affine",
+    "obs_mean": 28.28669560185185,
+    "sim_mean": 26.146822245098043,
+    "shift": 2.1398733567538066,
+    "gain": 2.0,
+    "clip_lo": 10.0,
+    "clip_hi": 45.0
+  },
+  "Jeruksari_Tmin": {
+    "mode": "affine",
+    "obs_mean": 25.32013888888889,
+    "sim_mean": 22.098483362745093,
+    "shift": 3.221655526143799,
+    "gain": 2.0,
+    "clip_lo": 8.0,
+    "clip_hi": 40.0
+  },
+  "Jeruksari_Tmax": {
+    "mode": "affine",
+    "obs_mean": 31.91944444444444,
+    "sim_mean": 33.035170754901955,
+    "shift": -1.1157263104575144,
+    "gain": 2.0,
+    "clip_lo": 15.0,
+    "clip_hi": 48.0
+  },
+  "Jeruksari_D2M": {
+    "mode": "affine",
+    "obs_mean": 23.73152199074074,
+    "sim_mean": 21.976249254901965,
+    "shift": 1.7552727358387763,
+    "gain": 2.0,
+    "clip_lo": 5.0,
+    "clip_hi": 35.0
+  },
+  "Jeruksari_RH": {
+    "mode": "affine",
+    "obs_mean": 76.90509259259258,
+    "sim_mean": 77.84855790686275,
+    "shift": -0.9434653142701706,
+    "gain": 2.0,
+    "clip_lo": 20.0,
+    "clip_hi": 100.0
+  },
+  "Jeruksari_SSRD": {
+    "mode": "affine",
+    "obs_mean": 10.835874444444446,
+    "sim_mean": 18.09186803576471,
+    "shift": -7.255993591320262,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 35.0
+  },
+  "Jeruksari_Wind": {
+    "mode": "affine",
+    "obs_mean": 0.3614583333333333,
+    "sim_mean": 0.25025057720588234,
+    "shift": 0.11120775612745099,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 25.0
+  },
+  "Jolotigo_Precip": {
+    "mode": "precip_scale",
+    "obs_mean": 14.167708333333334,
+    "sim_mean": 13.286191684313726,
+    "scale_factor": 1.0663483314078905,
+    "clip_lo": 0.0,
+    "clip_hi": 400.0
+  },
+  "Jolotigo_Tavg": {
+    "mode": "affine",
+    "obs_mean": 23.635555005956665,
+    "sim_mean": 26.42691702941177,
+    "shift": -2.791362023455104,
+    "gain": 2.0,
+    "clip_lo": 10.0,
+    "clip_hi": 45.0
+  },
+  "Jolotigo_Tmin": {
+    "mode": "affine",
+    "obs_mean": 20.747447447447446,
+    "sim_mean": 23.30494470588236,
+    "shift": -2.557497258434914,
+    "gain": 2.0,
+    "clip_lo": 8.0,
+    "clip_hi": 40.0
+  },
+  "Jolotigo_Tmax": {
+    "mode": "affine",
+    "obs_mean": 28.132509483167375,
+    "sim_mean": 32.91593210294118,
+    "shift": -4.0,
+    "gain": 2.0,
+    "clip_lo": 15.0,
+    "clip_hi": 48.0
+  },
+  "Jolotigo_D2M": {
+    "mode": "affine",
+    "obs_mean": 21.564243918990012,
+    "sim_mean": 22.848757250000006,
+    "shift": -1.2845133310099932,
+    "gain": 1.5219198508090588,
+    "clip_lo": 5.0,
+    "clip_hi": 35.0
+  },
+  "Jolotigo_RH": {
+    "mode": "affine",
+    "obs_mean": 88.83865084432517,
+    "sim_mean": 80.75440459313727,
+    "shift": 8.084246251187906,
+    "gain": 2.0,
+    "clip_lo": 20.0,
+    "clip_hi": 100.0
+  },
+  "Jolotigo_SSRD": {
+    "mode": "affine",
+    "obs_mean": 7.233474130107981,
+    "sim_mean": 15.445881504,
+    "shift": -8.0,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 35.0
+  },
+  "Jolotigo_Wind": {
+    "mode": "affine",
+    "obs_mean": 0.17810430000499897,
+    "sim_mean": 0.9108343255392157,
+    "shift": -0.7327300255342167,
+    "gain": 0.7430658633160794,
+    "clip_lo": 0.0,
+    "clip_hi": 25.0
+  },
+  "Simego_Precip": {
+    "mode": "precip_scale",
+    "obs_mean": 12.822916666666666,
+    "sim_mean": 16.92789245392157,
+    "scale_factor": 0.7575022526620595,
+    "clip_lo": 0.0,
+    "clip_hi": 400.0
+  },
+  "Simego_Tavg": {
+    "mode": "affine",
+    "obs_mean": 19.43162691186713,
+    "sim_mean": 26.316568514705885,
+    "shift": -4.0,
+    "gain": 2.0,
+    "clip_lo": 10.0,
+    "clip_hi": 45.0
+  },
+  "Simego_Tmin": {
+    "mode": "affine",
+    "obs_mean": 15.886111111111111,
+    "sim_mean": 23.152957803921566,
+    "shift": -4.0,
+    "gain": 2.0,
+    "clip_lo": 8.0,
+    "clip_hi": 40.0
+  },
+  "Simego_Tmax": {
+    "mode": "affine",
+    "obs_mean": 22.6625,
+    "sim_mean": 32.374733235294116,
+    "shift": -4.0,
+    "gain": 2.0,
+    "clip_lo": 15.0,
+    "clip_hi": 48.0
+  },
+  "Simego_D2M": {
+    "mode": "affine",
+    "obs_mean": 16.692028356481483,
+    "sim_mean": 22.895010269607837,
+    "shift": -4.0,
+    "gain": 2.0,
+    "clip_lo": 5.0,
+    "clip_hi": 35.0
+  },
+  "Simego_RH": {
+    "mode": "affine",
+    "obs_mean": 90.56018518518519,
+    "sim_mean": 81.50261005392159,
+    "shift": 9.057575131263604,
+    "gain": 2.0,
+    "clip_lo": 20.0,
+    "clip_hi": 100.0
+  },
+  "Simego_SSRD": {
+    "mode": "affine",
+    "obs_mean": 7.689676749999999,
+    "sim_mean": 17.77209448235294,
+    "shift": -8.0,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 35.0
+  },
+  "Simego_Wind": {
+    "mode": "affine",
+    "obs_mean": 0.8547337962962963,
+    "sim_mean": 0.6679674090196079,
+    "shift": 0.18676638727668837,
+    "gain": 2.0,
+    "clip_lo": 0.0,
+    "clip_hi": 25.0
+  }
+}

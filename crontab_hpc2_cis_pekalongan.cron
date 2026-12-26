@@ -1,0 +1,59 @@
+# MASTER CRONTAB PRODUKSI HPC / LINUX - CIS_PEKALONGAN (WIB)
+# Sesuaikan PATH, PYTHON_BIN, dan CIS_ROOT dengan lokasi instalasi server Anda.
+SHELL=/bin/bash
+TZ=Asia/Jakarta
+PATH=/home/<USER_HPC>/miniconda3/envs/climate_pekal/bin:/usr/local/bin:/usr/bin:/bin
+PYTHON_BIN=/home/<USER_HPC>/miniconda3/envs/climate_pekal/bin/python
+CIS_ROOT=/path/to/CIS_Pekalongan
+CUDA_VISIBLE_DEVICES=0
+OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1
+MKL_NUM_THREADS=1
+NUMEXPR_NUM_THREADS=1
+HDF5_USE_FILE_LOCKING=FALSE
+GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR
+
+# 1. OBS_REALTIME (tiap 5 menit)
+*/5 * * * * $PYTHON_BIN $CIS_ROOT/OBS_REALTIME/retrieve_realtime_zcra.py >> $CIS_ROOT/OBS_REALTIME/realtime.log 2>&1
+
+# 2. forecast_wundermap (tiap jam :02)
+2 * * * * $PYTHON_BIN $CIS_ROOT/forecast_wundermap/fetch_wunderground_forecast.py >> $CIS_ROOT/forecast_wundermap/wundermap.log 2>&1
+
+# 3. AWQM_SYSTEM Nowcast 24h (tiap jam :05)
+5 * * * * $PYTHON_BIN $CIS_ROOT/AWQM_SYSTEM/AWQM_NOWCAST/main.py >> $CIS_ROOT/AWQM_SYSTEM/logs/hourly_nowcast.log 2>&1
+
+# 4. AWQM_FORECAST_SYSTEM 10-Hari (00:30 WIB)
+30 0 * * * $PYTHON_BIN $CIS_ROOT/AWQM_FORECAST_SYSTEM/master_orchestrator.py --daily-run --skip-retrieval >> $CIS_ROOT/AWQM_FORECAST_SYSTEM/logs/daily_forecast.log 2>&1
+
+# 5. S2S-PKLG Pulling + Downscaling GPU sekuensial (01:00 WIB)
+0 1 * * * bash $CIS_ROOT/run_s2s_daily.sh
+
+# 6. AWQM_S2S_SYSTEM Outlook 1-34 Hari (02:45 WIB, siap <03:00 WIB)
+45 2 * * * $PYTHON_BIN $CIS_ROOT/AWQM_S2S_SYSTEM/master_orchestrator.py --daily-run >> $CIS_ROOT/AWQM_S2S_SYSTEM/logs/s2s_awq_daily.log 2>&1
+
+# 7. harga_pangan (08:00 WIB)
+0 8 * * * cd $CIS_ROOT/harga_pangan && $PYTHON_BIN scraper.py >> $CIS_ROOT/harga_pangan/scraper.log 2>&1
+
+# 7b. ENSO RONI & SOI Real-Time + Forecast (17:00 WIB)
+0 17 * * * $PYTHON_BIN $CIS_ROOT/ENSO/generate_enso_roni.py >> $CIS_ROOT/ENSO/enso_roni.log 2>&1
+
+# 7c. MJO Real-Time & Forecast 15-Hari (06:30 WIB)
+30 6 * * * $PYTHON_BIN $CIS_ROOT/MJO/generate_mjo.py >> $CIS_ROOT/MJO/mjo.log 2>&1
+
+# 8. Housekeeping Mingguan - Retensi Log 365 Hari (Minggu 00:15 WIB)
+15 0 * * 0 $PYTHON_BIN $CIS_ROOT/S2S-PKLG/S2S_System/S2S_Operational/Predict/Shared/housekeeping.py --retention-days 365 >> $CIS_ROOT/S2S-PKLG/S2S_System/S2S_Operational/logs/housekeeping.log 2>&1
+
+# ==============================================================================
+# RETRAINING BERKALA 6-BULANAN BERTAHAP (TERPISAH ANTARBULAN - 03:30 WIB)
+# ==============================================================================
+# R1. AWQM_SYSTEM (Tgl 1 Mar & 1 Sep / Bulan 3,9)
+30 3 1 3,9 * $PYTHON_BIN $CIS_ROOT/AWQM_SYSTEM/master_orchestrator.py --stage all --with-marine >> $CIS_ROOT/AWQM_SYSTEM/logs/retrain_semiannual.log 2>&1
+
+# R2. AWQM_FORECAST_SYSTEM (Tgl 1 Apr & 1 Okt / Bulan 4,10)
+30 3 1 4,10 * $PYTHON_BIN $CIS_ROOT/AWQM_FORECAST_SYSTEM/master_orchestrator.py --stage all --with-marine >> $CIS_ROOT/AWQM_FORECAST_SYSTEM/logs/retrain_semiannual.log 2>&1
+
+# R3. S2S-PKLG/S2S_System 8 Variabel GPU (Tgl 1 Mei & 1 Nov / Bulan 5,11)
+30 3 1 5,11 * mkdir -p $CIS_ROOT/S2S-PKLG/S2S_System/logs && cd $CIS_ROOT/S2S-PKLG/S2S_System && $PYTHON_BIN $CIS_ROOT/S2S-PKLG/S2S_System/train_pipeline_master_s2s.py --force-new-cycle --with-upstream --overwrite >> $CIS_ROOT/S2S-PKLG/S2S_System/logs/retrain_semiannual.log 2>&1
+
+# R4. AWQM_S2S_SYSTEM + Backtest (Tgl 1 Jan & 1 Jul / Bulan 1,7 - pasca R2 & R3)
+30 3 1 1,7 * $PYTHON_BIN $CIS_ROOT/AWQM_S2S_SYSTEM/master_orchestrator.py --train --backtest >> $CIS_ROOT/AWQM_S2S_SYSTEM/logs/retrain_semiannual.log 2>&1

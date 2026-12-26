@@ -1,0 +1,122 @@
+# ==============================================================================
+# AWQM SYSTEM - PRODUCTION .GITIGNORE
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Python Environments & Dependencies
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.venv
+.venv/
+.venv_linux/
+.venv*/
+nowcast_py
+nowcast_py/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ------------------------------------------------------------------------------
+# 2. Python Bytecode & Runtime Caches
+# ------------------------------------------------------------------------------
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ------------------------------------------------------------------------------
+# 3. Machine Learning & Model Training Temporary Caches
+# ------------------------------------------------------------------------------
+catboost_info/
+**/catboost_info/
+wandb/
+lightning_logs/
+
+# ------------------------------------------------------------------------------
+# 4. Jupyter Notebook Checkpoints
+# ------------------------------------------------------------------------------
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# ------------------------------------------------------------------------------
+# 5. OS & IDE Configuration Files
+# ------------------------------------------------------------------------------
+.vscode/
+.idea/
+.project
+.pydevproject
+.settings/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# 6. Operational Logs & Temporary Dumps
+# ------------------------------------------------------------------------------
+*.log
+logs/*.log
+!logs/.gitkeep
+*.tmp
+*.temp
+temp/
+tmp/
+
+# ------------------------------------------------------------------------------
+# 7. Raw Sensor Observations & Daily Forecast Exports (Managed by Retention)
+# ------------------------------------------------------------------------------
+# Root duplicate directories
+obs_raw_1/
+obs_raw_2/
+obs_raw_3/
+forecast_output/
+NOWCAST_MODEL_202608/
+NOWCAST_MODEL/*
+!NOWCAST_MODEL/.gitkeep
+
+# Nowcast internal raw sensor dumps (re-fetched from ZCRA / API)
+AWQM_NOWCAST/obs_raw_1/
+AWQM_NOWCAST/obs_raw_2/
+AWQM_NOWCAST/obs_raw_3/
+AWQM_NOWCAST/error_page.html
+
+# ------------------------------------------------------------------------------
+# 8. Historical Backup Archives of Correction Models (Prevent Git Bloat)
+# ------------------------------------------------------------------------------
+# Snapshot backups created before retraining
+AWQM_NOWCAST/CORRECTION_MODEL_v*
+AWQM_NOWCAST/CORRECTION_MODEL_ARCHIVE/*
+!AWQM_NOWCAST/CORRECTION_MODEL_ARCHIVE/archive_manifest.json

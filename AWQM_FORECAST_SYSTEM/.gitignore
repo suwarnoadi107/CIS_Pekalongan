@@ -1,0 +1,101 @@
+# ==============================================================================
+# AWQM DAILY FORECAST SYSTEM - GITIGNORE CONFIGURATION
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables, Credentials, & Secrets
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+.copernicusmarine/
+.copernicusmarine-credentials
+
+# ------------------------------------------------------------------------------
+# 2. Virtual Environments & Python Runtime
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ------------------------------------------------------------------------------
+# 3. Copernicus Marine Caches & Strict NetCDF Exclusion
+# ------------------------------------------------------------------------------
+# NetCDF files must NOT be stored or tracked
+*.nc
+*.nc4
+*.h5
+*.hdf5
+temp_*.nc
+.copernicusmarine_cache/
+copernicusmarine_cache/
+*.zarr/
+
+# ------------------------------------------------------------------------------
+# 4. Logs & Runtime Diagnostics
+# ------------------------------------------------------------------------------
+*.log
+logs/*
+!logs/.gitkeep
+pipeline.log
+cron_*.log
+data_qc.log
+retrieval.log
+system_diagnostics_*.json
+
+# ------------------------------------------------------------------------------
+# 5. Machine Learning Models & Heavy Artifacts
+# ------------------------------------------------------------------------------
+*.pkl
+*.joblib
+*.onnx
+NOWCAST_MODEL*/
+_3_MODEL_TRAIN/NOWCAST_MODEL*/
+_3_MODEL_TRAIN/output/
+
+# ------------------------------------------------------------------------------
+# 6. Temporary Retrieval Batches & Archives
+# ------------------------------------------------------------------------------
+# Exclude dynamic batch download folders, keep baseline V0 & Clean Dataset
+_0_DATA_RETRIEVAL/DATASET_20*
+!_0_DATA_RETRIEVAL/DATASET_V0/
+!_1_DATA_QC/DATASET/
+!_1_DATA_QC/CLEAN_DATASET/
+
+# Forecast run artifacts (allow directory tracking)
+FORECAST_OUTPUT/*
+!FORECAST_OUTPUT/.gitkeep
+AWQM_FORECAST/forecast_output/*
+!AWQM_FORECAST/forecast_output/.gitkeep
+AWQM_FORECAST/CORRECTION_MODEL_ARCHIVE/
+catboost_info/
+
+# ------------------------------------------------------------------------------
+# 7. IDE, Editor & OS Generated Files
+# ------------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.ipynb_checkpoints/

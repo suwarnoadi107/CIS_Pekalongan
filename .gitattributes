@@ -1,0 +1,27 @@
+# ==============================================================================
+# CIS_PEKALONGAN — Git Line-Ending Normalization (Cross-Platform Linux/Windows)
+# Catatan: Dataset besar & bobot model dikelola di luar Git (lihat DATA_AND_MODELS.md)
+# sehingga tidak menggunakan Git LFS.
+# ==============================================================================
+* text=auto eol=lf
+*.py text diff=python eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.cron text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.parquet binary

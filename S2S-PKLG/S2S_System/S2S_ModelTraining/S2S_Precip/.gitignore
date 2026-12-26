@@ -1,0 +1,182 @@
+# ==============================================================================
+# GITIGNORE CONFIGURATION - S2S CLIMATE SYSTEM & MET_ML TRAINING
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables & API Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.cdsapirc
+
+# ------------------------------------------------------------------------------
+# 2. Virtual Environments & Python Cache
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------------------------
+# 3. IDE & Operating System Artifacts
+# ------------------------------------------------------------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*drawio.bkp
+
+# ------------------------------------------------------------------------------
+# 4. Logs, Runtime Indices & Progress Checkpoints
+# ------------------------------------------------------------------------------
+*.log
+logs/
+**/logs/
+*.idx
+*.tmp
+*.temp
+*.cache
+wget-log*
+gcms2s_progress.json
+station_progress.json
+
+
+# ------------------------------------------------------------------------------
+# 5. Model Checkpoints & Training Outputs
+# ------------------------------------------------------------------------------
+checkpoints/
+saved_models/
+runs/
+lightning_logs/
+wandb/
+tensorboard/
+*.ckpt
+*.safetensors
+
+# ------------------------------------------------------------------------------
+# 6. Evaluation Metrics, Visualizations & Figures Outputs
+# ------------------------------------------------------------------------------
+eval_results/
+evaluation/
+results/
+plots/
+figures/
+test_results/
+output/
+outputs/
+*.xlsx
+*.xls
+S2S_DL_Training/Visualization/*.png
+S2S_DL_Training/Visualization/*.jpg
+S2S_DL_Training/Visualization/*.jpeg
+S2S_DL_Training/Visualization/*.pdf
+
+# ------------------------------------------------------------------------------
+# 7. S2S_Ops Daily Transient Operational Outputs (Preserve .gitkeep)
+# ------------------------------------------------------------------------------
+*.grib
+*.grib2
+S2S_Ops/RAW/*
+!S2S_Ops/RAW/.gitkeep
+S2S_Ops/PROCESSED/*
+!S2S_Ops/PROCESSED/.gitkeep
+S2S_Ops/HRES/*
+!S2S_Ops/HRES/.gitkeep
+S2S_Ops/PROB-HRES/*
+!S2S_Ops/PROB-HRES/.gitkeep
+S2S_Ops/VIZ/*
+!S2S_Ops/VIZ/.gitkeep
+
+# ------------------------------------------------------------------------------
+# 8. Met_ML Intermediate Raw Crawled Outputs (Preserve Input & Master Datasets)
+# ------------------------------------------------------------------------------
+Met_ML_Training/_DATASET_NEW/_DATA_AWS/RAW/*
+!Met_ML_Training/_DATASET_NEW/_DATA_AWS/RAW/.gitkeep
+Met_ML_Training/_DATASET_NEW/_DATA_GCM_S2S/RAW/*
+!Met_ML_Training/_DATASET_NEW/_DATA_GCM_S2S/RAW/.gitkeep
+Met_ML_Training/_DATASET_NEW/_DATA_CHIRPS/.temp_raw/
+Met_ML_Training/_DATASET_NEW/_DATA_CHIRPS/RAW/*
+!Met_ML_Training/_DATASET_NEW/_DATA_CHIRPS/.gitkeep
+Met_ML_Training/_DATASET_NEW/_DATA_MSWEP/.temp_raw/
+Met_ML_Training/_DATASET_NEW/_DATA_MSWEP/RAW/*
+!Met_ML_Training/_DATASET_NEW/_DATA_MSWEP/.gitkeep
+Met_ML_Training/_DATASET_NEW/_DATA_MSWX/.temp_raw/
+Met_ML_Training/_DATASET_NEW/_DATA_MSWX/RAW/*
+!Met_ML_Training/_DATASET_NEW/_DATA_MSWX/.gitkeep
+Met_ML_Training/_DATASET_NEW/_ML_DATA/.temp_raw/
+Met_ML_Training/_DATASET_NEW/_ML_DATA/RAW/*
+!Met_ML_Training/_DATASET_NEW/_ML_DATA/.gitkeep
+
+# ------------------------------------------------------------------------------
+# 9. Cloud-Native Zarr & Temporary Chunk Artifacts
+# ------------------------------------------------------------------------------
+*.zarr/.zsync
+*.zarr/.lock
+.zarr_cache/
+
+# ------------------------------------------------------------------------------
+# 10. Scratch & Agent Diagnostics
+# ------------------------------------------------------------------------------
+scratch/
+*.scratch.*
+
+
+
+
+*.pt
+*.pkl
+*.png
+*.jpg
+*.nc
+*.csv
+*.shp
+*.prj
+*.zarr
+*.parquet
+*_DATASET_NEW/*
+*_DATASET_V0/*
+MODEL/DataLoader
+MODEL/MeanStd
+MODEL/Model
+MODEL/Visualization
+*.shx
+*.dbf
+*.qpj
+*.CPG
+*.hdf
+*.tif
+*.tiff
+DATASET_NEW/**
+DATASET_V0/**
+MODEL/**
+*.zarr/
+*.zarr
+*.zip

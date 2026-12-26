@@ -1,0 +1,9 @@
+{
+  "best_method": "IDW Orde 1",
+  "best_rmse": 2.8359,
+  "best_mae": 0.4957,
+  "best_r2": -24.0739,
+  "best_willmott_d": 0.0699,
+  "evaluation_strategy": "LOOCV_Daily_Elevation_Detrended",
+  "benchmark_date": "2026-09-09 19:18:43"
+}

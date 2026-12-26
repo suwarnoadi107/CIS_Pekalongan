@@ -1,0 +1,11 @@
+{
+    "current_best_version": "PRECIP_MODEL_202608",
+    "current_best_folder": "best_model_precip",
+    "original_name_of_current_best": "PRECIP_MODEL_202608",
+    "version_history": [
+        {
+            "promoted_at": "2026-08-25T20:20:39.538012",
+            "model_version": "PRECIP_MODEL_202608"
+        }
+    ]
+}

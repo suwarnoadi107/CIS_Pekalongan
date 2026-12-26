@@ -1,0 +1,14 @@
+beautifulsoup4==4.15.0
+catboost==1.2.10
+libpysal==4.15.0
+lightgbm==4.7.0
+numpy==2.5.1
+pandas==3.0.5
+python-dotenv==1.2.2
+Requests==2.34.2
+scikeras==0.13.0
+scikit-learn==1.6.1
+scipy==1.18.0
+statsmodels==0.14.6
+xgboost==3.3.0
+tensorflow

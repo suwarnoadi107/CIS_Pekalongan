@@ -1,0 +1,7 @@
+pandas
+xarray
+numpy
+ecmwf-api-client
+cfgrib
+netCDF4
+datetime

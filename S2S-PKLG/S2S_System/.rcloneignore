@@ -1,0 +1,51 @@
+# ==============================================================================
+# S2S System - Smart Production Rclone Exclude Rules (.rcloneignore)
+# Optimized for Google Drive Sync (Excludes ~171 GB of ephemeral cache & git LFS)
+# ==============================================================================
+
+# --- 1. PyTorch DataLoader Batch Tensors (Hemat ~132 GB!) ---
+**/DataLoader/**
+DataLoader/**
+*.pt
+
+# --- 2. Git & Version Control (Termasuk Nested Git LFS di Precip/Tavg - Hemat ~39.3 GB!) ---
+.git/**
+**/.git/**
+.gitattributes
+
+# --- 3. Python & Machine Learning Caches ---
+__pycache__/**
+**/__pycache__/**
+*.py[cod]
+*.so
+catboost_info/**
+**/catboost_info/**
+.ipynb_checkpoints/**
+*-checkpoint.ipynb
+
+# --- 4. Logs, Temporary & Scratch Directories ---
+*.log
+logs/**
+**/logs/**
+*.lock
+rclone_windows/**
+scratch/**
+tmp/**
+temp/**
+*.tmp
+
+# --- 5. Virtual Environments & IDE Artifacts ---
+.venv*/**
+venv/**
+env/**
+.vscode/**
+.idea/**
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# --- 6. Broken Legacy Symlinks ---
+chirps_raw.csv
+mswep_raw.csv
+active_weather_stations.csv
+link.txt

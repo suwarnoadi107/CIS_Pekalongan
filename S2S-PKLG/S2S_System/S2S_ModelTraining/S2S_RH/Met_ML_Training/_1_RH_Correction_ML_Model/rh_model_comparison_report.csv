@@ -1,0 +1,2 @@
+folder_name,original_name,model_pkl_path,test_R2,test_RMSE,test_MAE,test_Pearson_CC,test_Mean_Bias,eval_status
+best_model_rh,RH_MODEL_202608,/mnt/c/Users/adwar/Downloads/S2S-PKLG/S2S_System/Met_ML_Training/_1_RH_Correction_ML_Model/best_model_rh/best_model_rh.pkl,0.7895,4.0045,3.0987,0.8886,0.0818,SUCCESS

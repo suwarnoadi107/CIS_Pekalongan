@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "project": "CIS_Pekalongan",
+  "description": "Manifest dataset besar dan bobot model terlatih yang dikecualikan dari GitHub dan dikelola via penyimpanan eksternal (rclone/S3/GDrive/HuggingFace/HPC RAID).",
+  "tiers": {
+    "operational": "Wajib untuk inferensi harian produksi (Nowcast 24h, Forecast 10d, S2S 1-34d, AWQM-S2S).",
+    "training": "Diperlukan hanya saat menjalankan retraining berkala (6-bulanan).",
+    "regenerable": "Cache sementara / output runtime / tensor batch DataLoader (~132+ GB); tidak perlu disimpan di Git maupun cloud."
+  },
+  "artifacts": [
+    {
+      "id": "awqm_nowcast_models",
+      "tier": "operational",
+      "subsystem": "AWQM_SYSTEM",
+      "path": "AWQM_SYSTEM/AWQM_NOWCAST/NOWCAST_MODEL",
+      "expected_patterns": ["*.pkl"],
+      "approx_size": "~1.67 GB",
+      "description": "Model ML Nowcasting kualitas air 24 jam (AWQ1-AWQ3)."
+    },
+    {
+      "id": "awqm_nowcast_correction",
+      "tier": "operational",
+      "subsystem": "AWQM_SYSTEM",
+      "path": "AWQM_SYSTEM/AWQM_NOWCAST/CORRECTION_MODEL",
+      "expected_patterns": ["*.pkl"],
+      "approx_size": "~126 MB",
+      "description": "Model koreksi bias pasca-pemrosesan Nowcast kualitas air."
+    },
+    {
+      "id": "awqm_forecast_models",
+      "tier": "operational",
+      "subsystem": "AWQM_FORECAST_SYSTEM",
+      "path": "AWQM_FORECAST_SYSTEM/AWQM_FORECAST/FORECAST_MODEL",
+      "expected_patterns": ["*.pkl"],
+      "approx_size": "~350 MB",
+      "description": "280 model ML Forecasting kualitas air 10 hari (AWQ1-AWQ3)."
+    },
+    {
+      "id": "awqm_forecast_correction",
+      "tier": "operational",
+      "subsystem": "AWQM_FORECAST_SYSTEM",
+      "path": "AWQM_FORECAST_SYSTEM/AWQM_FORECAST/CORRECTION_MODEL",
+      "expected_patterns": ["*.pkl"],
+      "approx_size": "~50 MB",
+      "description": "Model koreksi bias pasca-pemrosesan Forecast 10 hari."
+    },
+    {
+      "id": "awqm_s2s_response_models",
+      "tier": "operational",
+      "subsystem": "AWQM_S2S_SYSTEM",
+      "path": "AWQM_S2S_SYSTEM/models/response_models",
+      "expected_patterns": ["*.joblib"],
+      "approx_size": "~8 MB",
+      "description": "Model kuantil respons kualitas air sub-seasonal (AWQ1-AWQ3)."
+    },
+    {
+      "id": "s2s_srdrn_weights_d2m",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_D2M/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Dew Point (D2M) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_srdrn_weights_precip",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_Precip/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Curah Hujan (Precip) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_srdrn_weights_ssrd",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_SSRD/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Radiasi Surya (SSRD) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_srdrn_weights_tavg",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_Tavg/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Suhu Rata-rata (Tavg) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_srdrn_weights_tmax",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_Tmax/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Suhu Maksimum (Tmax) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_srdrn_weights_tmin",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_Tmin/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Suhu Minimum (Tmin) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_srdrn_weights_wind",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_Wind/MODEL/Model",
+      "expected_patterns": ["*.pth"],
+      "approx_size": "~200 MB",
+      "description": "Bobot SRDRN 1 km variabel Kecepatan Angin (Wind) lead 1-34 hari."
+    },
+    {
+      "id": "s2s_meanstd_scalers",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_Precip/MODEL/MeanStd",
+      "expected_patterns": ["*.csv", "*.parquet"],
+      "approx_size": "~50 MB (all vars)",
+      "description": "Statistik normalisasi MeanStd untuk inferensi SRDRN (berlaku untuk seluruh variabel S2S_*)."
+    },
+    {
+      "id": "s2s_ground_truth_master",
+      "tier": "operational",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_DataTraining/Ground_Truth",
+      "expected_patterns": ["pekalongan_climate_1km.nc"],
+      "approx_size": "~158 MB",
+      "description": "Master NetCDF ground truth 1 km (pekalongan_climate_1km.nc) dan blend.parquet."
+    },
+    {
+      "id": "s2s_topography_dem",
+      "tier": "training",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_DataTraining/Topography",
+      "expected_patterns": ["*.tif", "*.shp"],
+      "approx_size": "~482 MB",
+      "description": "DEM SRTM 30m Jawa-Bali dan shapefile garis pantai 50K."
+    },
+    {
+      "id": "s2s_gcm_historical",
+      "tier": "training",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_DataTraining/GCM_S2S",
+      "expected_patterns": ["*.nc", "*.grib", ".zgroup"],
+      "approx_size": "Multi-GB",
+      "description": "Arsip historis GCM S2S (ECMWF, JMA, KMA) RAW dan PROCESSED Zarr."
+    },
+    {
+      "id": "s2s_reanalysis",
+      "tier": "training",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_DataTraining/Reanalysis",
+      "expected_patterns": ["*.nc"],
+      "approx_size": "Multi-GB",
+      "description": "Dataset reanalisis ERA5, MSWX, CHIRPS, MSWEP untuk retraining bias correction."
+    },
+    {
+      "id": "s2s_dataset_v0",
+      "tier": "training",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_DataTraining/Dataset_V0",
+      "expected_patterns": ["*.parquet", "*.csv", "*.tif"],
+      "approx_size": "~1 GB",
+      "description": "Dataset V0 baseline untuk retraining ML/DL S2S."
+    },
+    {
+      "id": "awqm_training_datasets",
+      "tier": "training",
+      "subsystem": "AWQM_SYSTEM",
+      "path": "AWQM_SYSTEM/AWQM_MODEL_TRAINING_AUTOMATIC/_1_DATA_QC/CLEAN_DATASET",
+      "expected_patterns": ["*.csv", "*.parquet"],
+      "approx_size": "~300 MB",
+      "description": "Dataset bersih hasil QC untuk retraining model Nowcast AWQM."
+    },
+    {
+      "id": "awqm_forecast_training_datasets",
+      "tier": "training",
+      "subsystem": "AWQM_FORECAST_SYSTEM",
+      "path": "AWQM_FORECAST_SYSTEM/AWQM_MODEL_TRAINING_AUTOMATIC/_1_DATA_QC/CLEAN_DATASET",
+      "expected_patterns": ["*.csv", "*.parquet"],
+      "approx_size": "~300 MB",
+      "description": "Dataset bersih hasil QC untuk retraining model Forecast 10 hari AWQM."
+    },
+    {
+      "id": "s2s_dataloader_tensors",
+      "tier": "regenerable",
+      "subsystem": "S2S-PKLG",
+      "path": "S2S-PKLG/S2S_System/S2S_ModelTraining/S2S_*/MODEL/DataLoader",
+      "expected_patterns": ["*.pt"],
+      "approx_size": "~132+ GB",
+      "description": "Cache tensor PyTorch DataLoader; regenerable saat training, jangan disimpan di Git/cloud."
+    }
+  ]
+}

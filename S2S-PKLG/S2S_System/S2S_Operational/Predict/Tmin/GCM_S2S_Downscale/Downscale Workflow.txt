@@ -1,0 +1,48 @@
+0) Define initiate condition
+-> date initiated first
+-> looping by model and timestep
+
+1) Preprocess Data Input, format: path/DATE/VARIABLE_GCM MODEL.nc
+-> preprocess: preprocess order by shape: precip, member gcm, temporal sin and cos, t2m, d2m, srds
+   :: preprocess precip and member gcm array
+   :: preprocess temporal sin and cos
+   :: preprocess t2m, d2m, srds
+   DONE
+
+-> data transformation
+-> tensor 
+
+2) Predict
+-> load model
+-> predict
+
+3) Save Result
+''prompt 1''
+Saya punya array dengan shape: (N, S, lat, lon) dimana N merupakan jumlah data (member) dan S merupakan step. 
+Pada N=0, merupakan data untuk member ke-0.
+Pada N=1, merupakan data untuk member ke-1.
+...
+Pada N=10, merupakan data untuk member ke-10.
+
+Kemudian,
+Pada S=0, merupakan data untuk step ke-0.
+Pada S=1, merupakan data untuk step ke-1.
+...
+Pada S=10, merupakan data untuk step ke-10.
+
+Saya ingin ubah struktur array ke dalam xarray NetCDF dengan dimensi coordinat: member, step, lat, lon
+dimana :
+Range Longitude: 109.41 - 109.9 deg (60 titik)
+Range Latitude: -7.27 - -6.78 deg (60 titik)
+
+Kemudian, di coordinate harus ada date yang nilainya setara sama step
+misal, date = 2026-03-19 merupakan nilai step = 0
+sehingga, 
+saat step = 1, date = 2026-03-20
+saat step = 2, date = 2026-03-21
+...
+saat step = 10, date = 2026-03-29
+
+-> in array for each model
+
+4) result in NetCDF

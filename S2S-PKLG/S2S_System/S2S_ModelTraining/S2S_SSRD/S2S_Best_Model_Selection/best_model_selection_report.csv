@@ -1,0 +1,2 @@
+GCM,Step,Decision,Winner,Composite_Score,Candidate_RMSE,Ops_RMSE,Candidate_MAE,Ops_MAE,Candidate_CC,Ops_CC,Candidate_R2,Ops_R2,Candidate_KGE,Ops_KGE,Rationale
+ECMWF,34,PROMOTE_NEW_VERSION,NEW_VERSION,1.0,,,,,,,,,,,Belum ada model operasional di S2S_Ops. Model baru langsung dipromosikan.

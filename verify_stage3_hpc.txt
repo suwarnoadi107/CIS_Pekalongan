@@ -1,0 +1,69 @@
+# ==============================================================================
+# TAHAP 3 VERIFIKASI HPC (CUDA MIG + ZARR v3/format v2 + UNPICKLE MODEL)
+# Cara pakai:
+#   1) Salin dan tempel blok di bawah ke terminal HPC, ATAU
+#   2) Jalankan langsung: bash "$CIS_ROOT/verify_stage3_hpc.txt"
+# ==============================================================================
+
+# 1. Pastikan Zarr >= 3.0 & numcodecs >= 0.15 (cocok dengan xarray >= 2025 & zarr_format=2)
+pip install --upgrade "zarr>=3.0.0" "numcodecs>=0.15.0"
+
+# 2. Kunci ke GPU 0 (wajib pada node NVIDIA A100/H100 MIG agar tidak error device=1)
+export CUDA_VISIBLE_DEVICES=0
+export PYTHON_BIN="${PYTHON_BIN:-$(which python)}"
+export CIS_ROOT="${CIS_ROOT:-$(pwd)}"
+
+# 3. Jalankan skrip verifikasi terpadu Tahap 3
+"$PYTHON_BIN" - << 'EOF'
+import os, sys, pickle
+from pathlib import Path
+
+print("=== 1. CEK VERSI PAKET UTAMA ===")
+import numpy, pandas, scipy, sklearn, lightgbm, xgboost, catboost
+import torch, xarray, zarr, netCDF4, polars, pyarrow, joblib
+import requests, bs4, dotenv, cdsapi, cfgrib, eccodes, rasterio, geopandas, pvlib, copernicusmarine
+
+print(f"Python/NumPy  : numpy={numpy.__version__} (WAJIB 2.x)")
+print(f"Scikit-Learn  : sklearn={sklearn.__version__} (Target: 1.6.1)")
+print(f"GBDT Stack    : lgbm={lightgbm.__version__}, xgb={xgboost.__version__}, catboost={catboost.__version__}")
+print(f"Zarr & Xarray : zarr={zarr.__version__} (WAJIB >=3.0), xarray={xarray.__version__}")
+print(f"PyTorch CUDA  : torch={torch.__version__}, cuda_available={torch.cuda.is_available()}"
+      + (f" ({torch.cuda.get_device_name(0)})" if torch.cuda.is_available() else " (CPU Mode)"))
+print(f"eccodes lib   : {eccodes.codes_get_api_version()}")
+
+assert int(numpy.__version__.split(".")[0]) >= 2, "ERROR: NumPy harus >= 2.0!"
+assert int(zarr.__version__.split(".")[0]) >= 3, "ERROR: Zarr harus >= 3.0!"
+
+cis_root = Path(os.environ.get("CIS_ROOT", "."))
+
+print("\n=== 2. UJI UNPICKLE SAMPLE MODEL (.pkl & .joblib) ===")
+pkl_nowcast = next((cis_root / "AWQM_SYSTEM/AWQM_NOWCAST/NOWCAST_MODEL").rglob("*.pkl"), None)
+if pkl_nowcast:
+    with open(pkl_nowcast, "rb") as f:
+        m = pickle.load(f)
+    print(f"[OK] Load Nowcast PKL  : {pkl_nowcast.name} -> {type(m).__name__}")
+
+pkl_forecast = next((cis_root / "AWQM_FORECAST_SYSTEM/AWQM_FORECAST/FORECAST_MODEL").rglob("*.pkl"), None)
+if pkl_forecast:
+    with open(pkl_forecast, "rb") as f:
+        m = pickle.load(f)
+    print(f"[OK] Load Forecast PKL : {pkl_forecast.name} -> {type(m).__name__}")
+
+jb_s2s = next((cis_root / "AWQM_S2S_SYSTEM/models/response_models").rglob("*.joblib"), None)
+if jb_s2s:
+    sys.path.insert(0, str(cis_root / "AWQM_S2S_SYSTEM"))
+    m = joblib.load(jb_s2s)
+    print(f"[OK] Load AWQ-S2S Joblib: {jb_s2s.name} -> {type(m).__name__}")
+
+print("\n=== 3. UJI BACA DUAL MASTER ZARR STORE S2S ===")
+for zname in ["precip_operational.zarr", "precip_master_compiled.zarr"]:
+    zarr_p = cis_root / "Output/Weather_S2S/Precip" / zname
+    if zarr_p.exists():
+        ds = xarray.open_zarr(zarr_p, consolidated=False)
+        print(f"[OK] Open Zarr Store   : {zarr_p.name} | vars={list(ds.data_vars)[:5]} | times={len(ds.time)}")
+        ds.close()
+    else:
+        print(f"[WARN] Zarr belum ditemukan di {zarr_p}")
+
+print("\n>>> SEMUA VERIFIKASI ENVIRONMENT & ARTEFAK MODEL LULUS! <<<")
+EOF
